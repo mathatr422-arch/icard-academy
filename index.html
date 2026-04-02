@@ -1,0 +1,262 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أكاديمية ايكارد للعلوم التقنية والمهنية | ICARD Academy</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        /* المتغيرات اللونية - مستوحاة من thinktolink.co */
+        :root {
+            --primary-dark: #1A2233; 
+            --accent-red: #E74C3C;   
+            --accent-blue: #3498DB;  
+            --text-light: #FFFFFF;
+            --text-dark: #333333;
+            --bg-light: #F9FAFB;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        html { scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+            line-height: 1.6;
+        }
+
+        /* شريط التنقل */
+        nav {
+            background-color: #FFFFFF;
+            padding: 5px 5%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+            text-decoration: none;
+        }
+
+        logo.png {
+            height: 60px; /* حجم اللوغو */
+            margin-left: 15px;
+            border-radius: 50%; /* لجعل اللوغو دائرياً مثل الصورة المرفقة */
+        }
+
+        .logo-text {
+            color: var(--primary-dark);
+            font-size: 1.2rem;
+            font-weight: bold;
+            line-height: 1.2;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            text-decoration: none;
+            margin-right: 1.5rem;
+            transition: color 0.3s;
+            font-weight: 600;
+        }
+
+        .nav-links a:hover { color: var(--accent-red); }
+
+        /* القسم الرئيسي (Hero) */
+        #hero {
+            height: 90vh;
+            background: linear-gradient(rgba(26, 34, 51, 0.85), rgba(26, 34, 51, 0.85)), url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1920&q=80') center/cover;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 0 20px;
+            color: var(--text-light);
+            margin-top: 70px;
+        }
+
+        #hero h1 { font-size: 2.8rem; margin-bottom: 1rem; color: var(--accent-blue); }
+        #hero p { font-size: 1.3rem; margin-bottom: 2rem; max-width: 800px; }
+
+        .btn {
+            padding: 12px 35px;
+            background-color: var(--accent-red);
+            color: var(--text-light);
+            text-decoration: none;
+            border-radius: 5px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            transition: all 0.3s;
+            border: none;
+            cursor: pointer;
+            display: inline-block;
+        }
+
+        .btn:hover { background-color: #C0392B; transform: translateY(-3px); box-shadow: 0 5px 15px rgba(231, 76, 60, 0.4); }
+
+        /* عناوين الأقسام */
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--primary-dark);
+            margin: 4rem 0 2.5rem;
+        }
+        .section-title::after {
+            content: ''; display: block; width: 60px; height: 3px; background: var(--accent-red); margin: 10px auto;
+        }
+
+        /* قسم الدورات */
+        #courses { padding: 2rem 5%; }
+        .courses-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .course-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+            transition: 0.3s;
+            text-align: center;
+        }
+        .course-card:hover { transform: translateY(-10px); }
+        .course-img { width: 100%; height: 180px; object-fit: cover; }
+        .course-content { padding: 1.5rem; }
+        .course-content h3 { color: var(--primary-dark); margin-bottom: 10px; font-size: 1.2rem; }
+        .course-content p { color: #666; font-size: 0.9rem; margin-bottom: 15px; }
+
+        /* قسم المعرض */
+        #gallery { background-color: var(--primary-dark); padding: 4rem 5%; }
+        #gallery .section-title { color: white; }
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .gallery-item img {
+            width: 100%; height: 250px; object-fit: cover; border-radius: 8px; transition: 0.5s;
+        }
+        .gallery-item:hover img { transform: scale(1.05); }
+
+        /* قسم التسجيل (Iframe) */
+        #register { padding: 4rem 5%; background-color: #fff; }
+        .form-wrapper {
+            max-width: 850px;
+            margin: 0 auto;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        /* قسم التواصل */
+        #contact { text-align: center; padding: 4rem 5%; background: var(--primary-dark); color: white; }
+        .whatsapp-btn {
+            display: inline-block; background: #25D366; color: white;
+            padding: 15px 30px; border-radius: 50px; text-decoration: none; font-weight: bold;
+            font-size: 1.2rem; transition: 0.3s; margin-top: 20px;
+        }
+        .whatsapp-btn:hover { background: #128C7E; transform: scale(1.05); }
+
+        footer { background: #0D121D; color: #777; text-align: center; padding: 1.5rem; font-size: 0.9rem; }
+
+        @media (max-width: 768px) {
+            #hero h1 { font-size: 2rem; }
+            .nav-links { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <div class="nav-links">
+            <a href="#courses">الدورات</a>
+            <a href="#gallery">أعمالنا</a>
+            <a href="#register">سجل الآن</a>
+        </div>
+        <a href="#" class="logo-container">
+            <div class="logo-text">أكاديمية ايكارد<br><small>للعلوم التقنية والمهنية</small></div>
+            <img src="logo.jpg" alt="ICARD Logo" class="logo-img">
+        </a>
+    </nav>
+
+    <section id="hero">
+        <h1>أكاديمية ايكارد للعلوم التقنية</h1>
+        <p>نقدم لك أفضل الدورات الهندسية التخصصية (AutoCAD, Revit, 3ds Max) على يد أمهر المهندسين في اللاذقية وبأحدث المناهج التعليمية.</p>
+        <a href="#register" class="btn">ابدأ رحلتك التعليمية الآن</a>
+    </section>
+
+    <section id="courses">
+        <h2 class="section-title">دوراتنا التدريبية</h2>
+        <div class="courses-grid">
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1581094794329-c8112a4e5190?auto=format&fit=crop&w=500&q=80" class="course-img">
+                <div class="course-content">
+                    <h3>AutoCAD & Revit</h3>
+                    <p>إتقان الرسم الهندسي ثنائي الأبعاد ونمذجة الـ BIM المعمارية.</p>
+                    <a href="#register" class="btn" style="padding: 8px 20px; font-size: 0.9rem;">تفاصيل</a>
+                </div>
+            </div>
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=500&q=80" class="course-img">
+                <div class="course-content">
+                    <h3>3ds Max + V-Ray</h3>
+                    <p>احتراف الإظهار المعماري والواقعية في التصميم الداخلي والخارجي.</p>
+                    <a href="#register" class="btn" style="padding: 8px 20px; font-size: 0.9rem;">تفاصيل</a>
+                </div>
+            </div>
+            <div class="course-card">
+                <img src="https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=500&q=80" class="course-img">
+                <div class="course-content">
+                    <h3>Sketchup & Lumion</h3>
+                    <p>سرعة النمذجة وإخراج الفيديوهات المعمارية المذهلة.</p>
+                    <a href="#register" class="btn" style="padding: 8px 20px; font-size: 0.9rem;">تفاصيل</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title">من أعمال طلابنا</h2>
+        <div class="gallery-grid">
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=500&q=80"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=500&q=80"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1600566753190-17f0baa2a6c3?auto=format&fit=crop&w=500&q=80"></div>
+            <div class="gallery-item"><img src="https://images.unsplash.com/photo-1512917774080-9991f1c4c750?auto=format&fit=crop&w=500&q=80"></div>
+        </div>
+    </section>
+
+    <section id="register">
+        <h2 class="section-title">نموذج التسجيل المباشر</h2>
+        <div class="form-wrapper">
+            <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSeWJSsB6udNk47srlgLHLuiyETJrp7jUAVlOwJQd7eAOzNTGg/viewform?embedded=true" width="100%" height="1500" frameborder="0" marginheight="0" marginwidth="0">جارٍ التحميل…</iframe>
+        </div>
+    </section>
+
+    <section id="contact">
+        <h2>هل لديك أي استفسار؟</h2>
+        <p>تواصل معنا مباشرة عبر الواتساب للاستفسار عن مواعيد الدورات والأسعار</p>
+        <a href="https://wa.me/963933186900" class="whatsapp-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i> مراسلة الأكاديمية
+        </a>
+    </section>
+
+    <footer>
+        <p>جميع الحقوق محفوظة &copy; 2026 - أكاديمية ايكارد للعلوم التقنية والمهنية</p>
+    </footer>
+
+</body>
+</html>
